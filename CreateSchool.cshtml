@@ -1,0 +1,45 @@
+@model SchoolWebAppClient.Models.SchoolClient
+
+@{
+    ViewData["Title"] = "Ajouter une école";
+}
+
+<h1>Ajouter une école</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="CreateSchool" method="post">
+            @* L'Id est auto-généré → on ne l'affiche pas *@
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label">Nom</label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Sections" class="control-label">Sections</label>
+                <input asp-for="Sections" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Director" class="control-label">Directeur</label>
+                <input asp-for="Director" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Rating" class="control-label">Notation (0-5)</label>
+                <input asp-for="Rating" class="form-control" type="number" step="0.1" min="0" max="5" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="WebSite" class="control-label">Site Web (optionnel)</label>
+                <input asp-for="WebSite" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Créer" class="btn btn-primary" />
+                <a asp-action="GetAllSchools" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

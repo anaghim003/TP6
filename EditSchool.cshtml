@@ -1,0 +1,46 @@
+@model SchoolWebAppClient.Models.SchoolClient
+
+@{
+    ViewData["Title"] = "Modifier une école";
+}
+
+<h1>Modifier une école</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="EditSchool" method="post">
+            @* Id caché pour le PUT *@
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label">Nom</label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Sections" class="control-label">Sections</label>
+                <input asp-for="Sections" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Director" class="control-label">Directeur</label>
+                <input asp-for="Director" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Rating" class="control-label">Notation (0-5)</label>
+                <input asp-for="Rating" class="form-control" type="number" step="0.1" min="0" max="5" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="WebSite" class="control-label">Site Web (optionnel)</label>
+                <input asp-for="WebSite" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Enregistrer" class="btn btn-warning" />
+                <a asp-action="GetAllSchools" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
